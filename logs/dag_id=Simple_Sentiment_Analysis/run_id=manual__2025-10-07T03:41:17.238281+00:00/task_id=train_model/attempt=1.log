@@ -1,0 +1,40 @@
+[2025-10-07T03:41:19.870+0000] {taskinstance.py:1083} INFO - Dependencies all met for <TaskInstance: Simple_Sentiment_Analysis.train_model manual__2025-10-07T03:41:17.238281+00:00 [queued]>
+[2025-10-07T03:41:19.874+0000] {taskinstance.py:1083} INFO - Dependencies all met for <TaskInstance: Simple_Sentiment_Analysis.train_model manual__2025-10-07T03:41:17.238281+00:00 [queued]>
+[2025-10-07T03:41:19.874+0000] {taskinstance.py:1279} INFO - 
+--------------------------------------------------------------------------------
+[2025-10-07T03:41:19.874+0000] {taskinstance.py:1280} INFO - Starting attempt 1 of 1
+[2025-10-07T03:41:19.874+0000] {taskinstance.py:1281} INFO - 
+--------------------------------------------------------------------------------
+[2025-10-07T03:41:19.879+0000] {taskinstance.py:1300} INFO - Executing <Task(PythonOperator): train_model> on 2025-10-07 03:41:17.238281+00:00
+[2025-10-07T03:41:19.881+0000] {standard_task_runner.py:55} INFO - Started process 295 to run task
+[2025-10-07T03:41:19.883+0000] {standard_task_runner.py:82} INFO - Running: ['***', 'tasks', 'run', 'Simple_Sentiment_Analysis', 'train_model', 'manual__2025-10-07T03:41:17.238281+00:00', '--job-id', '4', '--raw', '--subdir', 'DAGS_FOLDER/sentiment_pipeline.py', '--cfg-path', '/tmp/tmp09egbcry']
+[2025-10-07T03:41:19.883+0000] {standard_task_runner.py:83} INFO - Job 4: Subtask train_model
+[2025-10-07T03:41:19.905+0000] {task_command.py:388} INFO - Running <TaskInstance: Simple_Sentiment_Analysis.train_model manual__2025-10-07T03:41:17.238281+00:00 [running]> on host 9706701e1be9
+[2025-10-07T03:41:19.934+0000] {taskinstance.py:1509} INFO - Exporting the following env vars:
+AIRFLOW_CTX_DAG_OWNER=student
+AIRFLOW_CTX_DAG_ID=Simple_Sentiment_Analysis
+AIRFLOW_CTX_TASK_ID=train_model
+AIRFLOW_CTX_EXECUTION_DATE=2025-10-07T03:41:17.238281+00:00
+AIRFLOW_CTX_TRY_NUMBER=1
+AIRFLOW_CTX_DAG_RUN_ID=manual__2025-10-07T03:41:17.238281+00:00
+[2025-10-07T03:41:19.934+0000] {logging_mixin.py:137} INFO - ==================================================
+[2025-10-07T03:41:19.934+0000] {logging_mixin.py:137} INFO - TASK 3: Training Model
+[2025-10-07T03:41:19.934+0000] {logging_mixin.py:137} INFO - ==================================================
+[2025-10-07T03:41:19.937+0000] {logging_mixin.py:137} INFO - Train size: 16
+[2025-10-07T03:41:19.937+0000] {logging_mixin.py:137} INFO - Test size:  4
+[2025-10-07T03:41:19.937+0000] {logging_mixin.py:137} INFO - 
+Vectorizing text...
+[2025-10-07T03:41:19.938+0000] {logging_mixin.py:137} INFO - ✓ Created 67 features
+[2025-10-07T03:41:19.938+0000] {logging_mixin.py:137} INFO - 
+Training Naive Bayes classifier...
+[2025-10-07T03:41:19.941+0000] {logging_mixin.py:137} INFO - 
+✓ Training complete!
+[2025-10-07T03:41:19.941+0000] {logging_mixin.py:137} INFO -   Train Accuracy: 100.00%
+[2025-10-07T03:41:19.941+0000] {logging_mixin.py:137} INFO -   Test Accuracy:  75.00%
+[2025-10-07T03:41:19.943+0000] {logging_mixin.py:137} INFO - 
+✓ Model saved: /opt/***/dags/../src/../model/sentiment_model.pkl
+[2025-10-07T03:41:19.943+0000] {logging_mixin.py:137} INFO - ==================================================
+[2025-10-07T03:41:19.943+0000] {python.py:177} INFO - Done. Returned value was: {'train_accuracy': 1.0, 'test_accuracy': 0.75}
+[2025-10-07T03:41:19.951+0000] {taskinstance.py:1323} INFO - Marking task as SUCCESS. dag_id=Simple_Sentiment_Analysis, task_id=train_model, execution_date=20251007T034117, start_date=20251007T034119, end_date=20251007T034119
+[2025-10-07T03:41:19.981+0000] {local_task_job.py:208} INFO - Task exited with return code 0
+[2025-10-07T03:41:19.989+0000] {taskinstance.py:2578} INFO - 1 downstream tasks scheduled from follow-on schedule check
